@@ -1,2 +1,11 @@
-# kaohsiung-mamamoo-trip
-Mobile-friendly Kaohsiung MAMAMOO trip card
+# 高雄 MAMAMOO 兩天一夜行程卡
+
+手機優先的 GitHub Pages 單頁行程卡。
+
+- 7/4（六）～ 7/5（日）高雄兩天一夜
+- MAMAMOO 演唱會：高雄巨蛋 18:30
+- 必帶物品、建議攜帶、演唱會前確認皆可勾選
+- 勾選狀態只存在手機瀏覽器 localStorage，不會上傳
+- 地點可快速開啟 Google Maps
+
+公開頁面不要放：票券 QR Code、房號、證件號碼、付款資料。
