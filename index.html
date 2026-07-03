@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <title>高雄 MAMAMOO 兩天一夜行程卡</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg2: #111827;
+      --card: rgba(255,255,255,.095);
+      --card2: rgba(255,255,255,.14);
+      --line: rgba(255,255,255,.18);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --soft: #94a3b8;
+      --accent: #f472b6;
+      --accent2: #a78bfa;
+      --gold: #fbbf24;
+      --ok: #34d399;
+      --danger: #fb7185;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(244,114,182,.30), transparent 31rem),
+        radial-gradient(circle at 90% 12%, rgba(167,139,250,.26), transparent 28rem),
+        linear-gradient(160deg, #08111f 0%, #111827 45%, #1e1b4b 100%);
+      min-height: 100vh;
+      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(760px, 100%); margin: 0 auto; padding: 16px 14px 36px; }
+    header.hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 22px 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.07));
+      box-shadow: var(--shadow);
+    }
+    .eyebrow { color: #fbcfe8; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; }
+    h1 { margin: 8px 0 8px; font-size: clamp(28px, 8vw, 44px); line-height: 1.02; letter-spacing: -.04em; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .stat {
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 18px;
+      padding: 12px;
+      background: rgba(15,23,42,.45);
+      min-height: 72px;
+    }
+    .stat b { display:block; font-size: 14px; margin-bottom: 4px; }
+    .stat span { color: var(--muted); font-size: 13px; line-height: 1.35; }
+    nav.quick {
+      position: sticky; top: 0; z-index: 20;
+      margin: 14px -14px 12px;
+      padding: 10px 14px;
+      background: rgba(15,23,42,.80);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    }
+    nav.quick::-webkit-scrollbar { display:none; }
+    .pill, .map-btn, button.utility {
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.10);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 11px 14px;
+      min-height: 44px;
+      white-space: nowrap;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.12);
+    }
+    .pill.primary, .map-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; color: white; }
+    section.card {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: var(--card);
+      box-shadow: 0 12px 38px rgba(0,0,0,.18);
+    }
+    .section-title { display:flex; align-items:center; justify-content:space-between; gap: 12px; margin-bottom: 12px; }
+    h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+    .badge { color: #111827; background: #fef3c7; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 900; }
+    .progress { height: 11px; border-radius: 999px; background: rgba(255,255,255,.12); overflow:hidden; margin: 8px 0 12px; }
+    .bar { height: 100%; width: 0%; border-radius: inherit; background: linear-gradient(90deg, var(--ok), var(--gold), var(--accent)); transition: width .25s ease; }
+    .checklist { display:grid; gap: 9px; }
+    label.check {
+      display:flex; align-items:center; gap: 12px;
+      min-height: 52px;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      background: rgba(15,23,42,.32);
+      user-select: none;
+    }
+    input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--accent); flex: 0 0 auto; }
+    label.check span { font-size: 16px; font-weight: 730; line-height: 1.25; }
+    label.check small { display:block; color: var(--soft); font-weight: 600; margin-top: 2px; }
+    label.check.done { opacity: .62; }
+    label.check.done span { text-decoration: line-through; }
+    .timeline { display:grid; gap: 10px; }
+    .item {
+      display:grid; grid-template-columns: 74px 1fr; gap: 12px;
+      padding: 13px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      background: rgba(15,23,42,.34);
+    }
+    .time { color: #f9a8d4; font-weight: 950; font-size: 14px; line-height: 1.25; }
+    .desc b { display:block; font-size: 16px; margin-bottom: 4px; }
+    .desc p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .desc .links { display:flex; flex-wrap:wrap; gap: 7px; margin-top: 10px; }
+    .mini {
+      display:inline-flex; align-items:center; justify-content:center;
+      min-height: 38px; padding: 8px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.14);
+      color: #e0e7ff;
+      font-size: 13px; font-weight: 850;
+    }
+    .place-grid { display:grid; grid-template-columns: 1fr; gap: 10px; }
+    .place {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(15,23,42,.36);
+      border: 1px solid rgba(255,255,255,.12);
+      min-height: 62px;
+    }
+    .place strong { display:block; font-size: 16px; }
+    .place span { display:block; color: var(--soft); font-size: 13px; margin-top: 3px; }
+    .arrow { color: #fbcfe8; font-size: 22px; flex: 0 0 auto; }
+    .notice { border-left: 4px solid var(--gold); padding: 10px 12px; background: rgba(251,191,36,.10); border-radius: 14px; color: #fde68a; line-height: 1.5; }
+    .danger { border-left-color: var(--danger); color: #fecdd3; background: rgba(251,113,133,.10); }
+    .actions { display:flex; flex-wrap:wrap; gap: 8px; margin-top: 12px; }
+    footer { color: var(--soft); text-align:center; font-size: 12px; line-height: 1.6; padding: 22px 8px 4px; }
+    @media (min-width: 620px) {
+      .wrap { padding: 24px 18px 42px; }
+      header.hero { padding: 28px; }
+      .place-grid { grid-template-columns: 1fr 1fr; }
+      .checklist.two { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 390px) {
+      .item { grid-template-columns: 64px 1fr; gap: 10px; padding: 12px 10px; }
+      .time { font-size: 13px; }
+      .desc b, label.check span, .place strong { font-size: 15px; }
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Kaohsiung Trip Card</div>
+      <h1>高雄 MAMAMOO 兩天一夜</h1>
+      <p class="subtitle">7/4（六）～ 7/5（日）｜板橋 ⇄ 左營｜住宿：沐島高雄鹽埕館｜演唱會：高雄巨蛋 18:30</p>
+      <div class="hero-grid">
+        <div class="stat"><b>🚄 去程</b><span>12:39 板橋站｜高鐵 129<br>14:05 抵達左營站</span></div>
+        <div class="stat"><b>🎤 演唱會</b><span>18:30 開始｜高雄巨蛋<br>21:30～22:00 預估散場</span></div>
+        <div class="stat"><b>🏨 住宿</b><span>沐島高雄鹽埕館<br>15:00～17:00 房間休息</span></div>
+        <div class="stat"><b>🚄 回程</b><span>12:55 左營｜高鐵 128<br>14:20 抵達板橋</span></div>
+      </div>
+    </header>
+
+    <nav class="quick" aria-label="快速導覽">
+      <a class="pill primary" href="#must">🎒 必帶</a>
+      <a class="pill" href="#concert">🎤 入場</a>
+      <a class="pill" href="#day1">Day 1</a>
+      <a class="pill" href="#day2">Day 2</a>
+      <a class="pill" href="#places">📍 地點</a>
+    </nav>
+
+    <section class="card" id="must">
+      <div class="section-title">
+        <h2>🎒 必帶物品</h2>
+        <span class="badge" id="must-count">0 / 9</span>
+      </div>
+      <div class="progress"><div class="bar" id="must-bar"></div></div>
+      <div class="checklist two" data-group="must">
+        <label class="check"><input type="checkbox" data-key="must-id"><span>身分證</span></label>
+        <label class="check"><input type="checkbox" data-key="must-ticket"><span>KKTIX 電子票<small>只提醒，不放 QR Code</small></span></label>
+        <label class="check"><input type="checkbox" data-key="must-phone"><span>手機</span></label>
+        <label class="check"><input type="checkbox" data-key="must-wallet"><span>錢包</span></label>
+        <label class="check"><input type="checkbox" data-key="must-easycard"><span>悠遊卡</span></label>
+        <label class="check"><input type="checkbox" data-key="must-credit"><span>信用卡</span></label>
+        <label class="check"><input type="checkbox" data-key="must-cash"><span>現金</span></label>
+        <label class="check"><input type="checkbox" data-key="must-powerbank"><span>行動電源</span></label>
+        <label class="check"><input type="checkbox" data-key="must-cable"><span>充電線</span></label>
+      </div>
+      <div class="actions"><button class="utility" type="button" onclick="resetGroup('must')">重設必帶勾選</button></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><h2>🌂 建議攜帶</h2><span class="badge" id="nice-count">0 / 8</span></div>
+      <div class="checklist two" data-group="nice">
+        <label class="check"><input type="checkbox" data-key="nice-umbrella"><span>折疊傘</span></label>
+        <label class="check"><input type="checkbox" data-key="nice-jacket"><span>薄外套</span></label>
+        <label class="check"><input type="checkbox" data-key="nice-tissue"><span>面紙</span></label>
+        <label class="check"><input type="checkbox" data-key="nice-wet"><span>濕紙巾</span></label>
+        <label class="check"><input type="checkbox" data-key="nice-bottle"><span>水壺</span></label>
+        <label class="check"><input type="checkbox" data-key="nice-lightstick"><span>手燈<small>如果有</small></span></label>
+        <label class="check"><input type="checkbox" data-key="nice-battery"><span>備用電池<small>如果有手燈</small></span></label>
+        <label class="check"><input type="checkbox" data-key="nice-space"><span>福利品空間<small>小卡、L 夾</small></span></label>
+      </div>
+    </section>
+
+    <section class="card" id="concert">
+      <div class="section-title"><h2>🎤 演唱會前確認</h2><span class="badge" id="concert-count">0 / 7</span></div>
+      <div class="notice danger">包包尺寸不得超過 <b>37 × 25 × 11.5 cm</b>。後背包建議留在飯店，只帶必要物品前往高雄巨蛋。</div>
+      <div class="checklist" data-group="concert" style="margin-top:12px">
+        <label class="check"><input type="checkbox" data-key="concert-ticket-open"><span>KKTIX 電子票已開好</span></label>
+        <label class="check"><input type="checkbox" data-key="concert-battery"><span>手機電量充足</span></label>
+        <label class="check"><input type="checkbox" data-key="concert-powerbank"><span>行動電源有電</span></label>
+        <label class="check"><input type="checkbox" data-key="concert-bag-size"><span>包包尺寸符合限制</span></label>
+        <label class="check"><input type="checkbox" data-key="concert-backpack"><span>後背包已留在飯店</span></label>
+        <label class="check"><input type="checkbox" data-key="concert-goods"><span>預留福利品空間</span></label>
+        <label class="check"><input type="checkbox" data-key="concert-lightstick"><span>手燈／備用電池確認<small>如果有</small></span></label>
+      </div>
+      <div class="actions">
+        <a class="map-btn primary" href="https://www.google.com/maps/dir/?api=1&origin=%E6%B2%90%E5%B3%B6%E9%AB%98%E9%9B%84%E9%B9%BD%E5%9F%95%E9%A4%A8&destination=%E9%AB%98%E9%9B%84%E5%B7%A8%E8%9B%8B&travelmode=transit" target="_blank" rel="noopener">飯店 → 高雄巨蛋導航</a>
+        <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E9%9B%84%E5%B7%A8%E8%9B%8B" target="_blank" rel="noopener">打開高雄巨蛋地圖</a>
+      </div>
+    </section>
+
+    <section class="card" id="day1">
+      <div class="section-title"><h2>Day 1｜7/4（六）演唱會日</h2></div>
+      <div class="timeline">
+        <div class="item"><div class="time">12:39</div><div class="desc"><b>板橋站搭乘高鐵 129 車次</b><p>出發前確認票券、手機、行動電源。</p><div class="links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%BF%E6%A9%8B%E7%AB%99" target="_blank" rel="noopener">板橋站</a></div></div></div>
+        <div class="item"><div class="time">14:05</div><div class="desc"><b>抵達左營站</b><p>準備轉乘捷運：左營 → 美麗島 → 鹽埕埔。</p><div class="links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E9%90%B5%E5%B7%A6%E7%87%9F%E7%AB%99" target="_blank" rel="noopener">左營站</a></div></div></div>
+        <div class="item"><div class="time">14:05<br>～14:50</div><div class="desc"><b>左營 → 美麗島 → 鹽埕埔</b><p>抵達鹽埕埔後前往住宿。</p><div class="links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E9%9B%84%E6%8D%B7%E9%81%8B%E7%BE%8E%E9%BA%97%E5%B3%B6%E7%AB%99" target="_blank" rel="noopener">美麗島</a><a class="mini" href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E9%9B%84%E6%8D%B7%E9%81%8B%E9%B9%BD%E5%9F%95%E5%9F%94%E7%AB%99" target="_blank" rel="noopener">鹽埕埔</a></div></div></div>
+        <div class="item"><div class="time">14:55</div><div class="desc"><b>抵達沐島高雄鹽埕館</b><p>辦理入住，後背包可留飯店。</p><div class="links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%90%E5%B3%B6%E9%AB%98%E9%9B%84%E9%B9%BD%E5%9F%95%E9%A4%A8" target="_blank" rel="noopener">住宿地圖</a></div></div></div>
+        <div class="item"><div class="time">15:00<br>～17:00</div><div class="desc"><b>房間休息</b><p>16:30～16:50 簡單補充體力，準備出門。</p></div></div>
+        <div class="item"><div class="time">17:00</div><div class="desc"><b>出發前往高雄巨蛋</b><p>建議輕裝；票券、手機、行動電源優先。</p><div class="links"><a class="mini" href="https://www.google.com/maps/dir/?api=1&origin=%E6%B2%90%E5%B3%B6%E9%AB%98%E9%9B%84%E9%B9%BD%E5%9F%95%E9%A4%A8&destination=%E9%AB%98%E9%9B%84%E5%B7%A8%E8%9B%8B&travelmode=transit" target="_blank" rel="noopener">開啟導航</a></div></div></div>
+        <div class="item"><div class="time">17:35<br>～17:45</div><div class="desc"><b>抵達高雄巨蛋</b><p>先確認入口、廁所、周邊動線。</p></div></div>
+        <div class="item"><div class="time">18:30</div><div class="desc"><b>MAMAMOO 演唱會開始</b><p>願這一晚閃閃發亮。</p></div></div>
+        <div class="item"><div class="time">21:30<br>～22:00</div><div class="desc"><b>預估散場</b><p>宵夜機動安排後返回飯店。</p><div class="links"><a class="mini" href="https://www.google.com/maps/dir/?api=1&origin=%E9%AB%98%E9%9B%84%E5%B7%A8%E8%9B%8B&destination=%E6%B2%90%E5%B3%B6%E9%AB%98%E9%9B%84%E9%B9%BD%E5%9F%95%E9%A4%A8&travelmode=transit" target="_blank" rel="noopener">返回飯店</a></div></div></div>
+      </div>
+    </section>
+
+    <section class="card" id="day2">
+      <div class="section-title"><h2>Day 2｜7/5（日）回程日</h2></div>
+      <div class="timeline">
+        <div class="item"><div class="time">09:20</div><div class="desc"><b>起床</b><p>先確認回程票券與行李。</p></div></div>
+        <div class="item"><div class="time">09:30<br>～10:15</div><div class="desc"><b>早餐</b><p>候選：姊妹老五冷飲早餐店、蛋餅里家。</p><div class="links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=%E5%A7%8A%E5%A6%B9%E8%80%81%E4%BA%94%E5%86%B7%E9%A3%B2%E6%97%A9%E9%A4%90%E5%BA%97+%E9%AB%98%E9%9B%84" target="_blank" rel="noopener">姊妹老五</a><a class="mini" href="https://www.google.com/maps/search/?api=1&query=%E8%9B%8B%E9%A4%85%E9%87%8C%E5%AE%B6+%E9%AB%98%E9%9B%84" target="_blank" rel="noopener">蛋餅里家</a></div></div></div>
+        <div class="item"><div class="time">10:15<br>～10:45</div><div class="desc"><b>回飯店整理行李</b><p>確認房內物品：充電線、身分證、錢包。</p></div></div>
+        <div class="item"><div class="time">10:45<br>～11:00</div><div class="desc"><b>退房</b><p>出發前往伴手禮。</p></div></div>
+        <div class="item"><div class="time">11:00<br>～11:20</div><div class="desc"><b>巴堂蜂蜜蛋糕</b><p>伴手禮時間。</p><div class="links"><a class="mini" href="https://www.google.com/maps/search/?api=1&query=%E5%B7%B4%E5%A0%82%E8%9C%82%E8%9C%9C%E8%9B%8B%E7%B3%95+%E9%AB%98%E9%9B%84" target="_blank" rel="noopener">巴堂地圖</a></div></div></div>
+        <div class="item"><div class="time">11:20<br>～11:30</div><div class="desc"><b>前往鹽埕埔站</b><p>約 12:10 抵達左營站。</p><div class="links"><a class="mini" href="https://www.google.com/maps/dir/?api=1&origin=%E9%B9%BD%E5%9F%95%E5%9F%94%E7%AB%99&destination=%E9%AB%98%E9%90%B5%E5%B7%A6%E7%87%9F%E7%AB%99&travelmode=transit" target="_blank" rel="noopener">前往左營</a></div></div></div>
+        <div class="item"><div class="time">12:10<br>～12:55</div><div class="desc"><b>左營站自由時間</b><p>補水、洗手間、確認月台。</p></div></div>
+        <div class="item"><div class="time">12:55</div><div class="desc"><b>高鐵 128 車次</b><p>左營 → 板橋。</p></div></div>
+        <div class="item"><div class="time">14:20</div><div class="desc"><b>抵達板橋</b><p>旅程結束，平安回家。</p></div></div>
+      </div>
+    </section>
+
+    <section class="card" id="places">
+      <div class="section-title"><h2>📍 地點快速開啟</h2></div>
+      <div class="place-grid">
+        <a class="place" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%90%E5%B3%B6%E9%AB%98%E9%9B%84%E9%B9%BD%E5%9F%95%E9%A4%A8" target="_blank" rel="noopener"><div><strong>沐島高雄鹽埕館</strong><span>住宿</span></div><div class="arrow">›</div></a>
+        <a class="place" href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E9%9B%84%E5%B7%A8%E8%9B%8B" target="_blank" rel="noopener"><div><strong>高雄巨蛋</strong><span>MAMAMOO 演唱會</span></div><div class="arrow">›</div></a>
+        <a class="place" href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E9%90%B5%E5%B7%A6%E7%87%9F%E7%AB%99" target="_blank" rel="noopener"><div><strong>高鐵左營站</strong><span>抵達 / 回程</span></div><div class="arrow">›</div></a>
+        <a class="place" href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E9%9B%84%E6%8D%B7%E9%81%8B%E9%B9%BD%E5%9F%95%E5%9F%94%E7%AB%99" target="_blank" rel="noopener"><div><strong>鹽埕埔站</strong><span>住宿區捷運站</span></div><div class="arrow">›</div></a>
+        <a class="place" href="https://www.google.com/maps/search/?api=1&query=%E5%B7%B4%E5%A0%82%E8%9C%82%E8%9C%9C%E8%9B%8B%E7%B3%95+%E9%AB%98%E9%9B%84" target="_blank" rel="noopener"><div><strong>巴堂蜂蜜蛋糕</strong><span>伴手禮</span></div><div class="arrow">›</div></a>
+        <a class="place" href="https://www.google.com/maps/search/?api=1&query=%E8%9B%8B%E9%A4%85%E9%87%8C%E5%AE%B6+%E9%AB%98%E9%9B%84" target="_blank" rel="noopener"><div><strong>蛋餅里家</strong><span>早餐候選</span></div><div class="arrow">›</div></a>
+        <a class="place" href="https://www.google.com/maps/search/?api=1&query=%E5%A7%8A%E5%A6%B9%E8%80%81%E4%BA%94%E5%86%B7%E9%A3%B2%E6%97%A9%E9%A4%90%E5%BA%97+%E9%AB%98%E9%9B%84" target="_blank" rel="noopener"><div><strong>姊妹老五冷飲早餐店</strong><span>早餐候選</span></div><div class="arrow">›</div></a>
+      </div>
+    </section>
+
+    <footer>
+      勾選狀態只存在這台手機的瀏覽器 localStorage，不會上傳。<br>
+      GitHub Pages 公開頁面請勿放票券 QR Code、房號、證件資料。<br>
+      願你的腳步，仍能抵達明日。
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_PREFIX = 'mamamoo-kaohsiung-2026:';
+    function allChecks(group) { return Array.from(document.querySelectorAll(`[data-group="${group}"] input[type="checkbox"]`)); }
+    function refreshGroup(group) {
+      const checks = allChecks(group);
+      const done = checks.filter(c => c.checked).length;
+      const count = document.getElementById(`${group}-count`);
+      if (count) count.textContent = `${done} / ${checks.length}`;
+      const bar = document.getElementById(`${group}-bar`);
+      if (bar) bar.style.width = checks.length ? `${Math.round(done / checks.length * 100)}%` : '0%';
+      checks.forEach(c => c.closest('label.check')?.classList.toggle('done', c.checked));
+    }
+    function resetGroup(group) {
+      allChecks(group).forEach(c => {
+        c.checked = false;
+        localStorage.removeItem(STORAGE_PREFIX + c.dataset.key);
+      });
+      refreshGroup(group);
+    }
+    document.querySelectorAll('input[type="checkbox"][data-key]').forEach(c => {
+      c.checked = localStorage.getItem(STORAGE_PREFIX + c.dataset.key) === '1';
+      c.addEventListener('change', () => {
+        localStorage.setItem(STORAGE_PREFIX + c.dataset.key, c.checked ? '1' : '0');
+        const group = c.closest('[data-group]')?.dataset.group;
+        if (group) refreshGroup(group);
+      });
+    });
+    ['must', 'nice', 'concert'].forEach(refreshGroup);
+  </script>
+</body>
+</html>
